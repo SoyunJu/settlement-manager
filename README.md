@@ -4,6 +4,28 @@
 
 크리에이터가 강의를 판매하고, 플랫폼이 수수료를 제하여 월별 정산하는 내부 어드민 시스템입니다.
 
+`Java 17` `Spring Boot 3.3` `Spring Batch 5` `PostgreSQL` `Redis` `JWT` `React` `TypeScript`
+
+| 크리에이터: 내 정산 조회 | 운영자: 월별 정산 대시보드 |
+|:---:|:---:|
+| ![정산 조회](docs/images/settlement.png) | ![대시보드](docs/images/dashboard.png) |
+
+> 아래 [샘플 데이터 검증 시나리오](#샘플-데이터-검증-시나리오)의 creator-1, 2025년 3월 값을 넣어 렌더링한 화면입니다.
+
+### 정산 흐름
+
+```mermaid
+flowchart TB
+    A[판매 내역] --> C[KST 월 경계로<br/>대상 조회]
+    B[취소 내역] --> C
+    C --> D[순 판매금액<br/>판매 − 환불]
+    D --> E[수수료 계산<br/>정산 시점 · 등급별 요율]
+    E --> F[정산 예정금액]
+    F --> G[PENDING]
+    G -->|확정, 비관적 락| H[CONFIRMED]
+    H -->|지급| I[PAID]
+```
+
 ---
 
 ## 로컬 실행 방법
